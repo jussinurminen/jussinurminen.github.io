@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jussi Nurminen – Portfolio</title>
+  <meta name="description" content="Portfolio: demos, projects, and interactive embeds (Claude Artifacts, CodePen, YouTube)." />
+  <meta property="og:title" content="Jussi Nurminen – Portfolio" />
+  <meta property="og:description" content="Demos, prototypes and selected projects." />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    /* ---- Theme tokens ---- */
+    :root {
+      --bg: #0b0c0f;
+      --card: #14161a;
+      --text: #e8eaed;
+      --muted: #a1a7b3;
+      --brand: #4f8cff;
+      --border: #262a31;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f6f7fb; --card:#ffffff; --text:#0f172a; --muted:#475569; --brand:#2563eb; --border:#e5e7eb; --shadow:0 10px 30px rgba(2,6,23,.08); }
+    }
+
+    /* ---- Base ---- */
+    html, body { height:100%; }
+    body { margin:0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+    .brand { display:flex; gap:14px; align-items:center; }
+    .avatar { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg, var(--brand), #22d3ee); box-shadow: var(--shadow); }
+    h1 { font-size:1.35rem; margin:0; }
+    .muted { color:var(--muted); font-size:.95rem; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; }
+    button, .btn { cursor:pointer; border:1px solid var(--border); background:transparent; color:var(--text); padding:10px 14px; border-radius:12px; font-weight:600; text-decoration:none; box-shadow: var(--shadow); }
+    button:hover, .btn:hover { border-color: var(--brand); }
+
+    /* ---- Grid ---- */
+    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap:16px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(6, 1fr); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+    /* ---- Cards ---- */
+    .card { grid-column: span 12; background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow: var(--shadow); }
+    .card.lg { grid-column: span 12; }
+    .card.md { grid-column: span 6; }
+    .card.sm { grid-column: span 4; }
+    @media (max-width: 900px) { .card.md { grid-column: span 6; } .card.sm { grid-column: span 6; } }
+    @media (max-width: 600px) { .card.md, .card.sm { grid-column: span 4; } }
+
+    .card header { padding:14px 16px; border-bottom:1px solid var(--border); }
+    .card header h3 { margin:0; font-size:1.05rem; }
+    .card header .sub { color:var(--muted); font-size:.9rem; }
+    .card .body { padding:0; }
+
+    /* ---- Responsive iframe wrapper ---- */
+    .iframe-wrap { position:relative; width:100%; height:0; padding-bottom: 62%; background: #0b0c0f; }
+    .iframe-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+    .list { padding:16px; display:grid; gap:10px; }
+    .list a { color:var(--brand); text-decoration:none; }
+    .list a:hover { text-decoration:underline; }
+
+    footer { margin-top:28px; color:var(--muted); font-size:.9rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.85em; padding:.15em .45em; border:1px solid var(--border); border-radius:6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <h1>Jussi Nurminen</h1>
+          <div class="muted">Portfolio – AI, Salesforce, Web & demos</div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#contact">Contact</a>
+        <button id="themeBtn" aria-label="Toggle theme">🌓 Theme</button>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Projects">
+      <!-- Claude Artifact (replace src with your own) -->
+      <article class="card lg">
+        <header>
+          <h3>Claude Artifact – Live demo</h3>
+          <div class="sub">Interactive embed (iframe)</div>
+        </header>
+        <div class="body">
+          <div class="iframe-wrap">
+            <iframe src="https://claude.site/public/artifacts/e748a8b3-bffb-427f-a07b-7c471414272a/embed" title="Claude Artifact" allow="clipboard-write; fullscreen"></iframe>
+          </div>
+        </div>
+      </article>
+
+      <!-- YouTube example -->
+      <article class="card md">
+        <header>
+          <h3>YouTube – Demo video</h3>
+          <div class="sub">Example walkthrough</div>
+        </header>
+        <div class="body">
+          <div class="iframe-wrap">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </div>
+      </article>
+
+      <!-- CodePen/Glitch/Figma/etc. -->
+      <article class="card md">
+        <header>
+          <h3>Other embed (CodePen/Figma)</h3>
+          <div class="sub">Replace src with your own</div>
+        </header>
+        <div class="body">
+          <div class="iframe-wrap">
+            <iframe src="https://codepen.io/team/codepen/embed/preview/PNaGbb" title="CodePen demo" loading="lazy" allowfullscreen></iframe>
+          </div>
+        </div>
+      </article>
+
+      <!-- Links & docs -->
+      <article class="card lg">
+        <header>
+          <h3>Projects & links</h3>
+          <div class="sub">Repos, articles and talks</div>
+        </header>
+        <div class="body">
+          <div class="list">
+            <a href="https://github.com/jussinurminen/" target="_blank" rel="noopener">GitHub – jussinurminen</a>
+            <a href="https://www.linkedin.com/in/jussinurminen/" target="_blank" rel="noopener">LinkedIn profile</a>
+            <a href="mailto:jussi.p.nurminen@gmail.com">Email: jussi.p.nurminen@gmail.com</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- About -->
+      <article class="card lg" id="contact">
+        <header>
+          <h3>About & contact</h3>
+          <div class="sub">Short intro</div>
+        </header>
+        <div class="body">
+          <div class="list">
+            <p>Hi! I'm Jussi — I combine sales, business and technical execution (AI, Salesforce, web). This page showcases demos, prototypes and selected projects. Reach out if you'd like to collaborate.</p>
+            <p>
+              <a class="btn" href="mailto:jussi.p.nurminen@gmail.com">Send email</a>
+              <a class="btn" href="https://cal.com/" target="_blank" rel="noopener">Book a meeting</a>
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Jussi Nurminen</div>
+      <div class="muted">Tip: On LinkedIn, add this site as a Featured link. LinkedIn does not allow iframes in posts or profile sections.</div>
+    </footer>
+  </div>
+
+  <script>
+    // ---- Copyright year ----
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---- Theme toggle (light/dark) ----
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const themeBtn = document.getElementById('themeBtn');
+    function setTheme(mode) {
+      document.documentElement.style.colorScheme = mode;
+      localStorage.setItem('theme', mode);
+    }
+    function initTheme() {
+      const saved = localStorage.getItem('theme');
+      if (saved) setTheme(saved); else setTheme(prefersDark.matches ? 'dark' : 'light');
+    }
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.style.colorScheme || (prefersDark.matches ? 'dark' : 'light');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    initTheme();
+  </script>
+</body>
+</html>

@@ -4,246 +4,129 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Jussi Nurminen – Portfolio</title>
-  <meta name="description" content="Portfolio: demos, projects, and interactive embeds (Claude Artifacts, CodePen, YouTube)." />
+  <meta name="description" content="Portfolio: demos, projects, and certificates." />
   <meta property="og:title" content="Jussi Nurminen – Portfolio" />
-  <meta property="og:description" content="Demos, prototypes and selected projects." />
+  <meta property="og:description" content="Demos, prototypes, projects, and certifications." />
   <meta property="og:type" content="website" />
   <meta name="color-scheme" content="light dark" />
   <style>
-    /* ---- Theme tokens ---- */
-    :root {
-      --bg: #0b0c0f;
-      --card: #14161a;
-      --text: #e8eaed;
-      --muted: #a1a7b3;
-      --brand: #4f8cff;
-      --border: #262a31;
-      --shadow: 0 10px 30px rgba(0,0,0,.25);
-    }
-    @media (prefers-color-scheme: light) {
-      :root { --bg:#f6f7fb; --card:#ffffff; --text:#0f172a; --muted:#475569; --brand:#2563eb; --border:#e5e7eb; --shadow:0 10px 30px rgba(2,6,23,.08); }
-    }
-
-    /* ---- Base ---- */
-    html, body { height:100%; }
-    body { margin:0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif; background:var(--bg); color:var(--text); }
-    .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
-    .brand { display:flex; gap:14px; align-items:center; }
-    .avatar { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg, var(--brand), #22d3ee); box-shadow: var(--shadow); }
-    h1 { font-size:1.35rem; margin:0; }
-    .muted { color:var(--muted); font-size:.95rem; }
-    .actions { display:flex; gap:10px; flex-wrap:wrap; }
-    button, .btn { cursor:pointer; border:1px solid var(--border); background:transparent; color:var(--text); padding:10px 14px; border-radius:12px; font-weight:600; text-decoration:none; box-shadow: var(--shadow); }
-    button:hover, .btn:hover { border-color: var(--brand); }
-
-    /* ---- Grid ---- */
-    .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap:16px; }
-    @media (max-width: 900px) { .grid { grid-template-columns: repeat(6, 1fr); } }
-    @media (max-width: 600px) { .grid { grid-template-columns: repeat(4, 1fr); } }
-
-    /* ---- Cards ---- */
-    .card { grid-column: span 12; background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow: var(--shadow); }
-    .card.lg { grid-column: span 12; }
-    .card.md { grid-column: span 6; }
-    .card.sm { grid-column: span 4; }
-    @media (max-width: 900px) { .card.md { grid-column: span 6; } .card.sm { grid-column: span 6; } }
-    @media (max-width: 600px) { .card.md, .card.sm { grid-column: span 4; } }
-
-    .card header { padding:14px 16px; border-bottom:1px solid var(--border); }
-    .card header h3 { margin:0; font-size:1.05rem; }
-    .card header .sub { color:var(--muted); font-size:.9rem; }
-    .card .body { padding:0; }
-
-    /* ---- Responsive iframe wrapper ---- */
-    .iframe-wrap { position:relative; width:100%; height:0; padding-bottom: 62%; background: #0b0c0f; }
-    .iframe-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-
-    .list { padding:16px; display:grid; gap:10px; }
-    .list a { color:var(--brand); text-decoration:none; }
-    .list a:hover { text-decoration:underline; }
-
-    footer { margin-top:28px; color:var(--muted); font-size:.9rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.85em; padding:.15em .45em; border:1px solid var(--border); border-radius:6px; }
-
-    /* ---- Certificates gallery ---- */
-    .gallery { padding:16px; }
-    .gallery-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:16px; }
-    .cert { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
-    .cert a { display:block; }
-    .cert img { width:100%; height:auto; display:block; }
-    .cert figcaption { padding:10px 12px; font-size:.95rem; line-height:1.35; }
-    .cert .issuer { font-weight:700; }
-    .cert .date { color:var(--muted); font-size:.9rem; }
+    :root { --max: 980px; --gap: 16px; --card: 14px; }
+    html,body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    header { padding: 32px 20px; border-bottom: 1px solid color-mix(in oklab, CanvasText 15%, transparent); }
+    header .wrap, main { max-width: var(--max); margin: 0 auto; }
+    h1 { font-size: clamp(26px, 4vw, 40px); margin: 0 0 6px; }
+    p.lead { margin: 8px 0 0; color: color-mix(in oklab, CanvasText 60%, transparent); }
+    nav { margin-top: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
+    nav a { text-decoration: none; padding: 6px 10px; border-radius: 10px; border: 1px solid color-mix(in oklab, CanvasText 15%, transparent); }
+    section { padding: 28px 20px; }
+    h2 { font-size: clamp(22px, 3vw, 28px); margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--gap); }
+    .card { border: 1px solid color-mix(in oklab, CanvasText 15%, transparent); border-radius: 14px; overflow: hidden; background: color-mix(in oklab, Canvas 95%, CanvasText 0%); }
+    .card img { width: 100%; height: auto; display: block; }
+    .card .pad { padding: var(--card); }
+    .meta { color: color-mix(in oklab, CanvasText 60%, transparent); font-size: 14px; }
+    footer { padding: 24px 20px 40px; border-top: 1px solid color-mix(in oklab, CanvasText 15%, transparent); color: color-mix(in oklab, CanvasText 60%, transparent); }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border: 1px solid color-mix(in oklab, CanvasText 25%, transparent); padding: 1px 6px; border-radius: 6px; font-size: 90%; }
+    .imglink { text-decoration: none; color: inherit; display: block; }
+    dialog { border: none; border-radius: 12px; padding: 0; max-width: min(1200px, 90vw); }
+    dialog::backdrop { background: color-mix(in oklab, black 60%, transparent); }
+    .modal-head { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-bottom:1px solid color-mix(in oklab, CanvasText 15%, transparent); }
+    .modal-body { padding: 10px 14px 16px; }
+    .modal-body img { width:100%; height:auto; display:block; }
+    .btn { display:inline-block; padding:6px 10px; border:1px solid color-mix(in oklab, CanvasText 25%, transparent); border-radius:10px; text-decoration:none; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="avatar" aria-hidden="true"></div>
-        <div>
-          <h1>Jussi Nurminen</h1>
-          <div class="muted">Portfolio – AI, Salesforce, Web & demos</div>
-        </div>
+  <header>
+    <div class="wrap">
+      <h1>Jussi Nurminen</h1>
+      <p class="lead">Tech-driven sales leader exploring Agentic AI, data products, and practical workflows.</p>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#embeds">Embeds</a>
+        <a href="#certs">Certificates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="pad">
+            <h3 style="margin:0 0 6px;">BrillianAI InsightBot</h3>
+            <p class="meta">LangChain + Salesforce data + Streamlit/FastAPI</p>
+            <p>Prototype AI agent to summarize pipeline, risks, and next best actions from CRM data.</p>
+          </div>
+        </article>
       </div>
-      <div class="actions">
-        <a class="btn" href="#contact">Contact</a>
-        <button id="themeBtn" aria-label="Toggle theme">🌓 Theme</button>
-      </div>
-    </header>
-
-    <section class="grid" aria-label="Projects">
-      <!-- Certificates (new) -->
-      <article class="card lg" id="certificates">
-        <header>
-          <h3>Certificates</h3>
-          <div class="sub">Latest achievements & training</div>
-        </header>
-        <div class="body">
-          <div class="gallery">
-            <div class="gallery-grid">
-              <!-- AWS: Introduction to Generative AI – Art of the Possible -->
-              <figure class="cert">
-                <a href="/assets/certificates/2025/aws-intro-genai-art-of-the-possible-2025-08-22.png" target="_blank" rel="noopener">
-                  <img src="/assets/certificates/2025/aws-intro-genai-art-of-the-possible-2025-08-22.png"
-                       alt="AWS: Introduction to Generative AI – Art of the Possible (2025-08-22)" />
-                </a>
-                <figcaption>
-                  <span class="issuer">AWS</span> — Introduction to Generative AI: Art of the Possible<br/>
-                  <span class="date">Completed: 2025-08-22</span>
-                </figcaption>
-              </figure>
-
-              <!-- Machine Learning A-Z: AI, Python & R + ChatGPT Prize -->
-              <figure class="cert">
-                <a href="/assets/certificates/2025/ml-az-ai-python-r-chatgpt-2025.jpg" target="_blank" rel="noopener">
-                  <img src="/assets/certificates/2025/ml-az-ai-python-r-chatgpt-2025.jpg"
-                       alt="Machine Learning A-Z: AI, Python & R + ChatGPT Prize (2025-09-04)" />
-                </a>
-                <figcaption>
-                  <span class="issuer">Udemy</span> — Machine Learning A-Z: AI, Python & R + ChatGPT Prize<br/>
-                  <span class="date">Completed: 2025-09-04</span>
-                </figcaption>
-              </figure>
-            </div>
-
-            <div class="list">
-              <!-- Optional: separate certificates page in the future -->
-              <!-- <a class="btn" href="/certificates/">See all certificates →</a> -->
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Claude Artifact (screenshot + link) -->
-      <article class="card lg">
-        <header>
-          <h3>Claude Artifact – Live demo</h3>
-          <div class="sub">Screenshot + external link</div>
-        </header>
-        <div class="body">
-          <a href="https://claude.site/public/artifacts/e748a8b3-bffb-427f-a07b-7c471414272a"
-            target="_blank" rel="noopener"
-            aria-label="Open Claude Artifact in a new tab"
-            class="shot-link" style="display:block;">
-            <img src="assets/claude-artifact.png"
-                alt="Screenshot of the Claude Artifact demo"
-                style="width:100%;height:auto;display:block;border:0;" />
-          </a>
-          <div class="list">
-            <a class="btn"
-              href="https://claude.site/public/artifacts/e748a8b3-bffb-427f-a07b-7c471414272a"
-              target="_blank" rel="noopener">Open live Claude Artifact ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- YouTube example -->
-      <article class="card md">
-        <header>
-          <h3>YouTube – Demo video</h3>
-          <div class="sub">Example walkthrough</div>
-        </header>
-        <div class="body">
-          <div class="iframe-wrap">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-        </div>
-      </article>
-
-      <!-- CodePen/Glitch/Figma/etc. -->
-      <article class="card md">
-        <header>
-          <h3>Other embed (CodePen/Figma)</h3>
-          <div class="sub">Replace src with your own</div>
-        </header>
-        <div class="body">
-          <div class="iframe-wrap">
-            <iframe src="https://codepen.io/team/codepen/embed/preview/PNaGbb" title="CodePen demo" loading="lazy" allowfullscreen></iframe>
-          </div>
-        </div>
-      </article>
-
-      <!-- Links & docs -->
-      <article class="card lg">
-        <header>
-          <h3>Projects & links</h3>
-          <div class="sub">Repos, articles and talks</div>
-        </header>
-        <div class="body">
-          <div class="list">
-            <a href="https://github.com/jussinurminen/" target="_blank" rel="noopener">GitHub – jussinurminen</a>
-            <a href="https://www.linkedin.com/in/jussinurminen/" target="_blank" rel="noopener">LinkedIn profile</a>
-            <a href="mailto:jussi.p.nurminen@gmail.com">Email: jussi.p.nurminen@gmail.com</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- About -->
-      <article class="card lg" id="contact">
-        <header>
-          <h3>About & contact</h3>
-          <div class="sub">Short intro</div>
-        </header>
-        <div class="body">
-          <div class="list">
-            <p>Hi! I'm Jussi — I combine sales, business and technical execution (AI, Salesforce, web). This page showcases demos, prototypes and selected projects. Reach out if you'd like to collaborate.</p>
-            <p>
-              <a class="btn" href="mailto:jussi.p.nurminen@gmail.com">Send email</a>
-              <a class="btn" href="https://cal.com/" target="_blank" rel="noopener">Book a meeting</a>
-            </p>
-          </div>
-        </div>
-      </article>
     </section>
 
-    <footer>
-      <div>© <span id="year"></span> Jussi Nurminen</div>
-      <div class="muted">Tip: On LinkedIn, add this site as a Featured link. LinkedIn does not allow iframes in posts or profile sections.</div>
-    </footer>
-  </div>
+    <section id="embeds">
+      <h2>Embeds</h2>
+      <div class="grid">
+        <article class="card">
+          <a class="imglink" href="https://claude.site/" target="_blank" rel="noopener">
+            <img src="assets/embeds/claude-screenshot.jpg" alt="Claude Artifact screenshot (link)" loading="lazy" />
+          </a>
+          <div class="pad">
+            <h3 style="margin:0 0 6px;">Claude Artifact (example)</h3>
+            <p class="meta">Opens external demo in a new tab</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certs">
+      <h2>Certificates</h2>
+      <div class="grid">
+        <!-- Existing certificates -->
+
+        <!-- New Udemy certificate -->
+        <article class="card">
+          <picture>
+            <source type="image/webp" srcset="certificates/2025/ai-agents-workflows-udemy-2025-09-08.webp" />
+            <img src="certificates/2025/ai-agents-workflows-udemy-2025-09-08.jpg"
+                 alt="Udemy Certificate: AI Agents & Workflows - The Practical Guide (Maximilian Schwarzmüller), Sept 8, 2025 – Jussi Nurminen"
+                 loading="lazy" />
+          </picture>
+          <div class="pad">
+            <h3 style="margin:0 0 6px;">AI Agents & Workflows – The Practical Guide</h3>
+            <p class="meta">Udemy • Instructor: Maximilian Schwarzmüller • Sept 8, 2025 • 4h</p>
+            <p>Practical agent patterns (tools, planners, memory), workflow orchestration, and production considerations.</p>
+            <p>
+              <a class="btn" href="#view-cert-ai-agents" onclick="document.getElementById('dlg-ai-agents').showModal(); return false;">View full image</a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="max-width:var(--max); margin:0 auto;">
+      <p>© <span id="y"></span> Jussi Nurminen. Hard refresh (<span class="kbd">⌘</span> + <span class="kbd">Shift</span> + <span class="kbd">R</span>) if updates don’t show.</p>
+    </div>
+  </footer>
+
+  <!-- Modal for new certificate -->
+  <dialog id="dlg-ai-agents">
+    <div class="modal-head">
+      <strong>Udemy: AI Agents & Workflows — The Practical Guide</strong>
+      <form method="dialog"><button class="btn">Close</button></form>
+    </div>
+    <div class="modal-body">
+      <picture>
+        <source type="image/webp" srcset="certificates/2025/ai-agents-workflows-udemy-2025-09-08.webp" />
+        <img src="certificates/2025/ai-agents-workflows-udemy-2025-09-08.jpg" alt="Certificate full view" />
+      </picture>
+    </div>
+  </dialog>
 
   <script>
-    // ---- Copyright year ----
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // ---- Theme toggle (light/dark) ----
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const themeBtn = document.getElementById('themeBtn');
-    function setTheme(mode) {
-      document.documentElement.style.colorScheme = mode;
-      localStorage.setItem('theme', mode);
-    }
-    function initTheme() {
-      const saved = localStorage.getItem('theme');
-      if (saved) setTheme(saved); else setTheme(prefersDark.matches ? 'dark' : 'light');
-    }
-    themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.style.colorScheme || (prefersDark.matches ? 'dark' : 'light');
-      setTheme(current === 'dark' ? 'light' : 'dark');
-    });
-    initTheme();
+    document.getElementById('y').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>

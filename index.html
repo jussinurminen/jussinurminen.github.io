@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Jussi Nurminen – Portfolio</title>
-  <meta name="description" content="Portfolio: demos, projects, and interactive embeds (Claude Artifacts, CodePen, YouTube)." />
+  <meta name="description" content="Jussi Nurminen: AI agent projects, a Salesforce demo and certificates." />
   <meta property="og:title" content="Jussi Nurminen – Portfolio" />
-  <meta property="og:description" content="Demos, prototypes and selected projects." />
+  <meta property="og:description" content="AI agent projects, a Salesforce demo and certificates." />
   <meta property="og:type" content="website" />
   <meta name="color-scheme" content="light dark" />
   <style>
@@ -20,9 +20,7 @@
       --border: #262a31;
       --shadow: 0 10px 30px rgba(0,0,0,.25);
     }
-    @media (prefers-color-scheme: light) {
-      :root { --bg:#f6f7fb; --card:#ffffff; --text:#0f172a; --muted:#475569; --brand:#2563eb; --border:#e5e7eb; --shadow:0 10px 30px rgba(2,6,23,.08); }
-    }
+    :root[data-theme="light"] { --bg:#f6f7fb; --card:#ffffff; --text:#0f172a; --muted:#475569; --brand:#2563eb; --border:#e5e7eb; --shadow:0 10px 30px rgba(2,6,23,.08); }
 
     /* ---- Base ---- */
     html, body { height:100%; }
@@ -30,7 +28,7 @@
     .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
     header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
     .brand { display:flex; gap:14px; align-items:center; }
-    .avatar { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg, var(--brand), #22d3ee); box-shadow: var(--shadow); }
+    .avatar { flex:none; width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg, var(--brand), #22d3ee); box-shadow: var(--shadow); }
     h1 { font-size:1.35rem; margin:0; }
     .muted { color:var(--muted); font-size:.95rem; }
     .actions { display:flex; gap:10px; flex-wrap:wrap; }
@@ -43,28 +41,29 @@
     @media (max-width: 600px) { .grid { grid-template-columns: repeat(4, 1fr); } }
 
     /* ---- Cards ---- */
-    .card { grid-column: span 12; background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow: var(--shadow); }
-    .card.lg { grid-column: span 12; }
-    .card.md { grid-column: span 6; }
+    .card { grid-column: 1 / -1; background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow: var(--shadow); }
     .card.sm { grid-column: span 4; }
-    @media (max-width: 900px) { .card.md { grid-column: span 6; } .card.sm { grid-column: span 6; } }
-    @media (max-width: 600px) { .card.md, .card.sm { grid-column: span 4; } }
+    .card.sm header { display:block; margin:0; }
+    @media (max-width: 900px) { .card.sm { grid-column: 1 / -1; } }
 
     .card header { padding:14px 16px; border-bottom:1px solid var(--border); }
     .card header h3 { margin:0; font-size:1.05rem; }
     .card header .sub { color:var(--muted); font-size:.9rem; }
     .card .body { padding:0; }
 
-    /* ---- Responsive iframe wrapper ---- */
-    .iframe-wrap { position:relative; width:100%; height:0; padding-bottom: 62%; background: #0b0c0f; }
-    .iframe-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    /* ---- Project cards ---- */
+    .project { padding:16px; }
+    .project p { margin:0 0 12px; }
+    .tags { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; padding:0; list-style:none; }
+    .tags li { font-size:.82rem; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:2px 10px; }
+    .section-title { grid-column: 1 / -1; margin:10px 0 0; font-size:1.15rem; }
+    .section-title span { color:var(--muted); font-weight:400; font-size:.95rem; }
 
     .list { padding:16px; display:grid; gap:10px; }
     .list a { color:var(--brand); text-decoration:none; }
     .list a:hover { text-decoration:underline; }
 
     footer { margin-top:28px; color:var(--muted); font-size:.9rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.85em; padding:.15em .45em; border:1px solid var(--border); border-radius:6px; }
 
     /* ---- Certificates gallery ---- */
     .gallery { padding:16px; }
@@ -84,7 +83,7 @@
         <div class="avatar" aria-hidden="true"></div>
         <div>
           <h1>Jussi Nurminen</h1>
-          <div class="muted">Portfolio – AI, Salesforce, Web & demos</div>
+          <div class="muted">Portfolio – AI agents, Salesforce &amp; web</div>
         </div>
       </div>
       <div class="actions">
@@ -94,11 +93,72 @@
     </header>
 
     <section class="grid" aria-label="Projects">
-      <!-- Certificates (new) -->
+      <h2 class="section-title">AI agent projects <span>– own projects, 2025, built with Cursor</span></h2>
+
+      <article class="card sm">
+        <header>
+          <h3>Slack agent platform</h3>
+          <div class="sub">November 2025</div>
+        </header>
+        <div class="project">
+          <p>Slack as the user interface for several agents. A router passes each command to a Jira, Confluence or GitHub agent, agents can be chained so that one uses the result of another, and every request is logged. Proof of concept with rule-based command parsing.</p>
+          <ul class="tags"><li>TypeScript</li><li>Slack Bolt</li><li>Express</li><li>Jira</li><li>Confluence</li><li>GitHub</li><li>Supabase</li><li>CI</li></ul>
+          <div class="muted">Private repository</div>
+        </div>
+      </article>
+
+      <article class="card sm">
+        <header>
+          <h3>Salesforce sales agent</h3>
+          <div class="sub">August 2025</div>
+        </header>
+        <div class="project">
+          <p>Reads open opportunities from Salesforce, lets an OpenAI model prioritize them, and returns an action plan with a draft customer email. The user can approve or reject the result with notes.</p>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>OpenAI</li><li>Salesforce REST</li><li>Streamlit</li></ul>
+          <div class="muted">Private repository</div>
+        </div>
+      </article>
+
+      <article class="card sm">
+        <header>
+          <h3>InsightBot document search</h3>
+          <div class="sub">August 2025</div>
+        </header>
+        <div class="project">
+          <p>Semantic search over your own documents: finds passages by meaning instead of exact words, and shows the source and a similarity score for each hit.</p>
+          <ul class="tags"><li>Python</li><li>LangChain</li><li>Chroma</li><li>Hugging Face</li><li>Docker</li></ul>
+          <div class="muted">Private repository</div>
+        </div>
+      </article>
+
+      <!-- Salesforce opportunities demo -->
+      <article class="card lg">
+        <header>
+          <h3>Salesforce opportunities app</h3>
+          <div class="sub">Web app prototype with sample data</div>
+        </header>
+        <div class="body">
+          <a href="https://github.com/jussinurminen/claudepoc-sfdatafetch"
+            target="_blank" rel="noopener"
+            aria-label="Open the source code on GitHub in a new tab"
+            class="shot-link" style="display:block;">
+            <img src="assets/claude-artifact.png"
+                alt="Salesforce opportunities app: a searchable table of open opportunities"
+                style="width:100%;height:auto;display:block;border:0;" />
+          </a>
+          <div class="list">
+            <a class="btn"
+              href="https://github.com/jussinurminen/claudepoc-sfdatafetch"
+              target="_blank" rel="noopener">View source code on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Certificates -->
       <article class="card lg" id="certificates">
         <header>
           <h3>Certificates</h3>
-          <div class="sub">Latest achievements & training</div>
+          <div class="sub">AI training, 2025</div>
         </header>
         <div class="body">
           <div class="gallery">
@@ -106,7 +166,7 @@
               <!-- AWS: Introduction to Generative AI – Art of the Possible -->
               <figure class="cert">
                 <a href="/assets/certificates/2025/aws-intro-genai-art-of-the-possible-2025-08-22.png" target="_blank" rel="noopener">
-                  <img src="/assets/certificates/2025/aws-intro-genai-art-of-the-possible-2025-08-22.png"
+                  <img loading="lazy" src="/assets/certificates/2025/aws-intro-genai-art-of-the-possible-2025-08-22.png"
                        alt="AWS: Introduction to Generative AI – Art of the Possible (2025-08-22)" />
                 </a>
                 <figcaption>
@@ -115,93 +175,40 @@
                 </figcaption>
               </figure>
 
-              <!-- Machine Learning A-Z: AI, Python & R + ChatGPT Prize -->
+              <!-- Machine Learning A-Z: AI, Python &amp; R + ChatGPT Prize -->
               <figure class="cert">
                 <a href="/assets/certificates/2025/ml-az-ai-python-r-chatgpt-2025.jpg" target="_blank" rel="noopener">
-                  <img src="/assets/certificates/2025/ml-az-ai-python-r-chatgpt-2025.jpg"
-                       alt="Machine Learning A-Z: AI, Python & R + ChatGPT Prize (2025-09-04)" />
+                  <img loading="lazy" src="/assets/certificates/2025/ml-az-ai-python-r-chatgpt-2025.jpg"
+                       alt="Machine Learning A-Z: AI, Python &amp; R + ChatGPT Prize (2025-09-04)" />
                 </a>
                 <figcaption>
-                  <span class="issuer">Udemy</span> — Machine Learning A-Z: AI, Python & R + ChatGPT Prize<br/>
+                  <span class="issuer">Udemy</span> — Machine Learning A-Z: AI, Python &amp; R + ChatGPT Prize<br/>
                   <span class="date">Completed: 2025-09-04</span>
                 </figcaption>
               </figure>
 
-              <!-- Udemy: AI Agents & Workflows - The Practical Guide -->
+              <!-- Udemy: AI Agents &amp; Workflows - The Practical Guide -->
               <figure class="cert">
                 <a href="/assets/certificates/2025/ai-agents-workflows-udemy-2025-09-08.jpg" target="_blank" rel="noopener">
-                  <img src="/assets/certificates/2025/ai-agents-workflows-udemy-2025-09-08.jpg"
-                       alt="Udemy: AI Agents & Workflows – The Practical Guide (2025-09-08)" />
+                  <img loading="lazy" src="/assets/certificates/2025/ai-agents-workflows-udemy-2025-09-08.jpg"
+                       alt="Udemy: AI Agents &amp; Workflows – The Practical Guide (2025-09-08)" />
                 </a>
                 <figcaption>
-                  <span class="issuer">Udemy</span> — AI Agents & Workflows – The Practical Guide<br/>
+                  <span class="issuer">Udemy</span> — AI Agents &amp; Workflows – The Practical Guide<br/>
                   <span class="date">Completed: 2025-09-08 · 4h · Instructor: Maximilian Schwarzmüller</span>
                 </figcaption>
               </figure>
             </div>
 
-            <div class="list">
-              <!-- Optional: separate certificates page in the future -->
-              <!-- <a class="btn" href="/certificates/">See all certificates →</a> -->
-            </div>
           </div>
         </div>
       </article>
 
-      <!-- Claude Artifact (screenshot + link) -->
+      <!-- Links &amp; docs -->
       <article class="card lg">
         <header>
-          <h3>Claude Artifact – Live demo</h3>
-          <div class="sub">Screenshot + external link</div>
-        </header>
-        <div class="body">
-          <a href="https://claude.site/public/artifacts/e748a8b3-bffb-427f-a07b-7c471414272a"
-            target="_blank" rel="noopener"
-            aria-label="Open Claude Artifact in a new tab"
-            class="shot-link" style="display:block;">
-            <img src="assets/claude-artifact.png"
-                alt="Screenshot of the Claude Artifact demo"
-                style="width:100%;height:auto;display:block;border:0;" />
-          </a>
-          <div class="list">
-            <a class="btn"
-              href="https://claude.site/public/artifacts/e748a8b3-bffb-427f-a07b-7c471414272a"
-              target="_blank" rel="noopener">Open live Claude Artifact ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- YouTube example -->
-      <article class="card md">
-        <header>
-          <h3>YouTube – Demo video</h3>
-          <div class="sub">Example walkthrough</div>
-        </header>
-        <div class="body">
-          <div class="iframe-wrap">
-            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-        </div>
-      </article>
-
-      <!-- CodePen/Glitch/Figma/etc. -->
-      <article class="card md">
-        <header>
-          <h3>Other embed (CodePen/Figma)</h3>
-          <div class="sub">Replace src with your own</div>
-        </header>
-        <div class="body">
-          <div class="iframe-wrap">
-            <iframe src="https://codepen.io/team/codepen/embed/preview/PNaGbb" title="CodePen demo" loading="lazy" allowfullscreen></iframe>
-          </div>
-        </div>
-      </article>
-
-      <!-- Links & docs -->
-      <article class="card lg">
-        <header>
-          <h3>Projects & links</h3>
-          <div class="sub">Repos, articles and talks</div>
+          <h3>Links</h3>
+          <div class="sub">GitHub, LinkedIn and email</div>
         </header>
         <div class="body">
           <div class="list">
@@ -215,7 +222,7 @@
       <!-- About -->
       <article class="card lg" id="contact">
         <header>
-          <h3>About & contact</h3>
+          <h3>About &amp; contact</h3>
           <div class="sub">Short intro</div>
         </header>
         <div class="body">
@@ -223,7 +230,6 @@
             <p>Hi! I'm Jussi — I combine sales, business and technical execution (AI, Salesforce, web). This page showcases demos, prototypes and selected projects. Reach out if you'd like to collaborate.</p>
             <p>
               <a class="btn" href="mailto:jussi.p.nurminen@gmail.com">Send email</a>
-              <a class="btn" href="https://cal.com/" target="_blank" rel="noopener">Book a meeting</a>
             </p>
           </div>
         </div>
@@ -232,7 +238,6 @@
 
     <footer>
       <div>© <span id="year"></span> Jussi Nurminen</div>
-      <div class="muted">Tip: On LinkedIn, add this site as a Featured link. LinkedIn does not allow iframes in posts or profile sections.</div>
     </footer>
   </div>
 
@@ -244,6 +249,7 @@
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
     const themeBtn = document.getElementById('themeBtn');
     function setTheme(mode) {
+      document.documentElement.dataset.theme = mode;
       document.documentElement.style.colorScheme = mode;
       localStorage.setItem('theme', mode);
     }
@@ -252,7 +258,7 @@
       if (saved) setTheme(saved); else setTheme(prefersDark.matches ? 'dark' : 'light');
     }
     themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.style.colorScheme || (prefersDark.matches ? 'dark' : 'light');
+      const current = document.documentElement.dataset.theme;
       setTheme(current === 'dark' ? 'light' : 'dark');
     });
     initTheme();
